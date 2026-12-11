@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '41 6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'schedule' && 'scheduled' || 'change' }}
   cancel-in-progress: true
 
 jobs:
@@ -26,12 +28,15 @@ jobs:
           node-version: 24.12.0
           cache: npm
       - name: Install locked dependencies
+        if: github.event_name != 'schedule'
         run: npm ci --no-audit --no-fund
       - name: Existing tests
+        if: github.event_name != 'schedule'
         env:
           CHROME_PATH: /usr/bin/google-chrome
         run: npm test
       - name: Build
+        if: github.event_name != 'schedule'
         run: npm run build
       - name: Audit dependency advisories
         run: npm audit

@@ -40,7 +40,7 @@
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "@gltf-transform/functions": "^4.5.1",
-    "puppeteer-core": "^25.3.0",
+    "puppeteer-core": "^26.1.0",
     "vite": "^8.4.1"
   },
   "license": "MIT",
